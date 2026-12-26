@@ -1,0 +1,1225 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JAVITEC: descubre la importancia de la tecnología, sus beneficios, aplicaciones y su impacto en el futuro.">
+<title>JAVITEC | La importancia de la tecnología</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #635bff;
+    --secondary: #00c6ff;
+    --background: #080d1b;
+    --surface: #101a30;
+    --surface2: #14213b;
+    --text: #f4f7ff;
+    --muted: #a3b0c8;
+    --border: rgba(255,255,255,.09);
+    --gradient: linear-gradient(120deg,#635bff,#00c6ff);
+}
+
+body.light {
+    --background: #f4f7ff;
+    --surface: #ffffff;
+    --surface2: #eaf0ff;
+    --text: #101a30;
+    --muted: #5c6980;
+    --border: rgba(0,0,0,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,27,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.light header {
+    background: rgba(255,255,255,.9);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span { color: #00c6ff; }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover { color: #00c6ff; }
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.menu-btn { display: none; }
+
+.hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: #635bff;
+    filter: blur(180px);
+    opacity: .19;
+    border-radius: 50%;
+    right: -100px;
+    top: 80px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(99,91,255,.13);
+    border: 1px solid rgba(99,91,255,.4);
+    color: #aaa6ff;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    padding: 14px 23px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(99,91,255,.2);
+}
+
+.hero-visual {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tech-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,198,255,.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0 80px rgba(99,91,255,.17);
+    animation: float 5s ease-in-out infinite;
+}
+
+.tech-circle::before,
+.tech-circle::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(99,91,255,.3);
+}
+
+.tech-circle::before { inset: 25px; }
+.tech-circle::after { inset: 55px; }
+
+.tech-icon {
+    font-size: 110px;
+    filter: drop-shadow(0 0 25px #635bff);
+}
+
+.floating-card {
+    position: absolute;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 15px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-one { top: 35px; left: 0; }
+.card-two { bottom: 45px; right: 0; }
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+section { padding: 95px 0; }
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 55px;
+}
+
+.section-heading span {
+    color: #00c6ff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px,4vw,43px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.about-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.about-box h3 {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-visual {
+    min-height: 330px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#191b51,#073c59);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 120px;
+    border: 1px solid var(--border);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat {
+    padding: 20px 10px;
+    background: var(--surface2);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat strong {
+    font-size: 25px;
+    color: #00c6ff;
+    display: block;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.applications { background: var(--surface); }
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--background);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #635bff;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    background: rgba(99,91,255,.15);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.importance-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.importance-item {
+    display: flex;
+    gap: 18px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.check {
+    color: #00c6ff;
+    font-size: 25px;
+}
+
+.importance-item h3 { font-size: 16px; }
+.importance-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.future {
+    background: linear-gradient(130deg,#15113e,#06334b);
+    text-align: center;
+}
+
+.future h2 {
+    font-size: clamp(32px,5vw,50px);
+    margin-bottom: 20px;
+}
+
+.future p {
+    color: #c5cce0;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 14px;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid #635bff;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #00c6ff;
+    border-radius: 50%;
+    position: absolute;
+    left: -37px;
+    top: 7px;
+}
+
+.timeline-item h3 { font-size: 17px; }
+.timeline-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.faq {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    color: var(--text);
+    border: none;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.faq-answer {
+    display: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 0 22px;
+}
+
+.faq-item.active .faq-answer { display: block; }
+.faq-item.active .plus { transform: rotate(45deg); }
+.plus { font-size: 22px; transition: .3s; }
+
+.contact-section { background: var(--surface); }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 40px;
+}
+
+.contact-info h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact-form {
+    background: var(--background);
+    padding: 30px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+}
+
+.contact-form label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    margin-bottom: 18px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #635bff;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    border: none;
+}
+
+#form-message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #00c6ff;
+}
+
+footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer .logo { margin-bottom: 10px; }
+footer p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.social a:hover { color: #00c6ff; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#topBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 12px;
+    background: var(--gradient);
+    color: white;
+    font-size: 20px;
+    display: none;
+    z-index: 900;
+}
+
+@media(max-width:850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active { display: flex; }
+    .menu-btn { display: block; }
+    .hero-content, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero { text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .buttons { justify-content: center; }
+    .hero-visual { min-height: 350px; }
+    .cards-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:550px) {
+    section { padding: 70px 0; }
+    .cards-grid, .importance-list { grid-template-columns: 1fr; }
+    .stats { gap: 8px; }
+    .stat strong { font-size: 20px; }
+    .tech-circle { width: 250px; height: 250px; }
+    .tech-icon { font-size: 80px; }
+    .hero h1 { letter-spacing: -2px; }
+    .about-box { padding: 23px; }
+    .floating-card { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#inicio" class="logo">JAVI<span>TEC.</span></a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#importancia">Importancia</a>
+                <a href="#aplicaciones">Aplicaciones</a>
+                <a href="#futuro">El futuro</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">☀️</button>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content">
+
+            <div>
+                <span class="tag">🚀 EXPLORANDO EL MUNDO DIGITAL</span>
+
+                <h1>
+                    La tecnología transforma
+                    <span class="gradient-text">nuestro mundo.</span>
+                </h1>
+
+                <p>
+                    Bienvenido a JAVITEC, un espacio dedicado a descubrir
+                    cómo la tecnología impulsa el desarrollo humano,
+                    transforma nuestras vidas y construye nuevas
+                    oportunidades para el futuro.
+                </p>
+
+                <div class="buttons">
+                    <a href="#importancia" class="btn btn-primary">
+                        Descubrir más →
+                    </a>
+
+                    <a href="#nosotros" class="btn btn-secondary">
+                        Conocer JAVITEC
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="tech-circle">
+                    <div class="tech-icon">💻</div>
+                </div>
+                <div class="floating-card card-one">🤖 Inteligencia artificial</div>
+                <div class="floating-card card-two">🌐 Mundo conectado</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>QUIÉNES SOMOS</span>
+            <h2>Conoce el mundo de <span class="gradient-text">JAVITEC</span></h2>
+            <p>La tecnología es una herramienta fundamental para construir una sociedad más conectada, preparada e innovadora.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-box reveal">
+                <h3>¿Qué es la tecnología?</h3>
+
+                <p>
+                    La tecnología es el conjunto de conocimientos,
+                    herramientas, técnicas y recursos que las personas
+                    desarrollan para solucionar problemas y satisfacer
+                    diferentes necesidades.
+                </p>
+
+                <p>
+                    Está presente en prácticamente todos los aspectos
+                    de nuestra vida: desde los teléfonos inteligentes
+                    hasta los avances científicos, la medicina,
+                    la educación y las comunicaciones.
+                </p>
+
+                <p>
+                    En JAVITEC queremos mostrar su importancia,
+                    sus beneficios y las oportunidades que ofrece
+                    para el desarrollo de la humanidad.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <strong>🌎</strong>
+                        <small>Conexión global</small>
+                    </div>
+                    <div class="stat">
+                        <strong>💡</strong>
+                        <small>Innovación</small>
+                    </div>
+                    <div class="stat">
+                        <strong>🚀</strong>
+                        <small>Progreso</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual reveal">
+                🌐
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IMPORTANCIA -->
+<section id="importancia" class="applications">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>CONOCIMIENTO Y DESARROLLO</span>
+            <h2>¿Por qué es importante la <span class="gradient-text">tecnología?</span></h2>
+            <p>La tecnología permite mejorar la calidad de vida, facilitar actividades y crear soluciones para los desafíos del mundo actual.</p>
+        </div>
+
+        <div class="importance-list">
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Facilita la comunicación</h3>
+                    <p>Permite conectar personas de diferentes lugares mediante herramientas digitales, videollamadas y redes de comunicación.</p>
+                </div>
+            </div>
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Impulsa la educación</h3>
+                    <p>Facilita el acceso a información, cursos virtuales, bibliotecas digitales y nuevas formas de aprendizaje.</p>
+                </div>
+            </div>
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Mejora la medicina</h3>
+                    <p>Contribuye al diagnóstico, tratamiento y prevención de enfermedades mediante equipos y herramientas especializadas.</p>
+                </div>
+            </div>
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Genera oportunidades</h3>
+                    <p>Abre nuevas posibilidades de emprendimiento, empleo, investigación y desarrollo económico.</p>
+                </div>
+            </div>
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Aumenta la productividad</h3>
+                    <p>Ayuda a realizar tareas con mayor rapidez, precisión y organización en diferentes actividades.</p>
+                </div>
+            </div>
+
+            <div class="importance-item reveal">
+                <span class="check">✦</span>
+                <div>
+                    <h3>Promueve la innovación</h3>
+                    <p>Permite desarrollar nuevas ideas, inventos y soluciones para mejorar la sociedad.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- APLICACIONES -->
+<section id="aplicaciones">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>TECNOLOGÍA EN ACCIÓN</span>
+            <h2>La tecnología en diferentes <span class="gradient-text">sectores</span></h2>
+            <p>Su aplicación permite transformar diferentes áreas de nuestra sociedad.</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">📚</div>
+                <h3>Educación</h3>
+                <p>Las plataformas educativas, computadores y aulas virtuales permiten acceder a conocimientos desde cualquier lugar.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🏥</div>
+                <h3>Salud</h3>
+                <p>Los avances tecnológicos ayudan a mejorar los diagnósticos, tratamientos y procedimientos médicos.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">📱</div>
+                <h3>Comunicación</h3>
+                <p>Los dispositivos y las redes digitales facilitan el intercambio de información en tiempo real.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🏭</div>
+                <h3>Industria</h3>
+                <p>La automatización y la robótica permiten optimizar procesos y mejorar la producción.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🌱</div>
+                <h3>Medio ambiente</h3>
+                <p>La innovación contribuye al desarrollo de energías renovables y soluciones para proteger el planeta.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">💼</div>
+                <h3>Economía</h3>
+                <p>El comercio electrónico y las herramientas digitales crean oportunidades para empresas y emprendedores.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- FUTURO -->
+<section class="future" id="futuro">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>LO QUE VIENE</span>
+            <h2>El futuro está en la <span class="gradient-text">tecnología</span></h2>
+            <p>Los avances tecnológicos continúan abriendo nuevas posibilidades para la humanidad.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+                <h3>🤖 Inteligencia artificial</h3>
+                <p>Herramientas capaces de analizar información, reconocer patrones y apoyar diferentes tareas humanas.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <h3>🦾 Robótica avanzada</h3>
+                <p>Robots que colaboran con las personas en procesos industriales, científicos, educativos y médicos.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <h3>🌐 Internet de las cosas</h3>
+                <p>Dispositivos conectados que intercambian información y permiten crear entornos inteligentes.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <h3>⚡ Energías inteligentes</h3>
+                <p>Nuevas soluciones tecnológicas para aprovechar mejor los recursos y avanzar hacia un futuro sostenible.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- VENTAJAS Y DESAFÍOS -->
+<section>
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>UNA MIRADA EQUILIBRADA</span>
+            <h2>Beneficios y desafíos de la <span class="gradient-text">tecnología</span></h2>
+            <p>La tecnología ofrece grandes oportunidades, pero también exige responsabilidad y un uso consciente.</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">⚡</div>
+                <h3>Rapidez</h3>
+                <p>Permite realizar actividades y compartir información en menos tiempo.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🌍</div>
+                <h3>Conectividad</h3>
+                <p>Facilita la comunicación y colaboración entre personas de todo el mundo.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🔒</div>
+                <h3>Seguridad digital</h3>
+                <p>Es importante proteger los datos personales y prevenir riesgos en internet.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">⚖️</div>
+                <h3>Uso responsable</h3>
+                <p>Debemos evitar la dependencia tecnológica y mantener un equilibrio en nuestras actividades.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🎓</div>
+                <h3>Aprendizaje</h3>
+                <p>Permite desarrollar habilidades y adquirir conocimientos constantemente.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🧠</div>
+                <h3>Pensamiento crítico</h3>
+                <p>Es necesario verificar la información y utilizar las herramientas digitales con criterio.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="preguntas" class="applications">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>RESOLVEMOS TUS DUDAS</span>
+            <h2>Preguntas <span class="gradient-text">frecuentes</span></h2>
+            <p>Conoce algunas respuestas sobre el mundo tecnológico.</p>
+        </div>
+
+        <div class="faq">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Qué es la tecnología?
+                    <span class="plus">+</span>
+                </button>
+                <div class="faq-answer">
+                    Es el conjunto de conocimientos, herramientas y técnicas desarrolladas para resolver problemas y facilitar las actividades humanas.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Por qué es importante la tecnología?
+                    <span class="plus">+</span>
+                </button>
+                <div class="faq-answer">
+                    Porque mejora la comunicación, facilita el aprendizaje, impulsa la ciencia y permite desarrollar soluciones para diferentes necesidades.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿La tecnología tiene desventajas?
+                    <span class="plus">+</span>
+                </button>
+                <div class="faq-answer">
+                    Sí. Puede generar dependencia, riesgos de privacidad, desinformación y desigualdad en el acceso. Por eso es importante utilizarla responsablemente.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Cómo influye la tecnología en el futuro?
+                    <span class="plus">+</span>
+                </button>
+                <div class="faq-answer">
+                    Tendrá un papel importante en la inteligencia artificial, la medicina, la educación, la investigación y el desarrollo de nuevas soluciones.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Cuál es el objetivo de JAVITEC?
+                    <span class="plus">+</span>
+                </button>
+                <div class="faq-answer">
+                    Compartir conocimientos sobre la importancia de la tecnología y fomentar el aprendizaje, la innovación y el uso responsable de las herramientas digitales.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact-section">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>ESTAMOS PARA ESCUCHARTE</span>
+            <h2>Contáctate con <span class="gradient-text">JAVITEC</span></h2>
+            <p>¿Tienes alguna pregunta, sugerencia o idea? Escríbenos.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info reveal">
+                <h3>¡Construyamos juntos el futuro!</h3>
+                <p>
+                    La tecnología avanza constantemente y aprender sobre
+                    ella es una oportunidad para crecer, innovar y
+                    transformar nuestro entorno.
+                </p>
+                <br>
+                <p>💡 Aprende algo nuevo.</p>
+                <p>🚀 Explora nuevas ideas.</p>
+                <p>🌐 Descubre el mundo digital.</p>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+
+                <label for="mensaje">Tu mensaje</label>
+                <textarea id="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Enviar mensaje →
+                </button>
+
+                <p id="form-message" role="status"></p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+    <div class="container">
+
+        <div class="logo">JAVI<span>TEC.</span></div>
+
+        <p>Explorando el presente, construyendo el futuro.</p>
+
+        <div class="social">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#importancia">Importancia</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+        <p>© <span id="year"></span> JAVITEC. Todos los derechos reservados.</p>
+        <p>La tecnología es el puente hacia nuevas posibilidades. 🚀</p>
+
+    </div>
+</footer>
+
+<button id="topBtn" aria-label="Volver arriba">↑</button>
+
+<script>
+
+// MENÚ RESPONSIVE
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// MODO OSCURO Y CLARO
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    themeBtn.textContent =
+        document.body.classList.contains("light") ? "🌙" : "☀️";
+});
+
+// PREGUNTAS FRECUENTES
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+    });
+});
+
+// ANIMACIONES AL DESPLAZARSE
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// BOTÓN VOLVER ARRIBA
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// AÑO AUTOMÁTICO
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// FORMULARIO DE CONTACTO
+document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const mensaje = document.getElementById("mensaje").value.trim();
+    const resultado = document.getElementById("form-message");
+
+    if (!nombre || !correo || !mensaje) {
+        resultado.textContent = "Por favor, completa todos los campos.";
+        return;
+    }
+
+    resultado.textContent =
+        "¡Gracias, " + nombre + "! Tu mensaje fue validado correctamente.";
+
+    event.target.reset();
+});
+
+</script>
+
+</body>
+</html>
